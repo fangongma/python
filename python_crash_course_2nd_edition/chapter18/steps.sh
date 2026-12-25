@@ -199,7 +199,68 @@ Type "help", "copyright", "credits" or "license" for more information.
 datetime.datetime(2026, 12, 21, 14, 3, 2, 642994, tzinfo=datetime.timezone.utc)
 >>> exit()
 now exiting InteractiveConsole...
-(.venv) shijie@DT2-UBUNTU24LTS:~/GitHub/python/python_crash_course_2nd_edition/learning_log$ 
+(.venv) shijie@DT2-UBUNTU24LTS:~/GitHub/python/python_crash_course_2nd_edition/learning_log$
+
+
+
+(.venv) shijie@DT2-UBUNTU24LTS:~/GitHub/python/python_crash_course_2nd_edition/learning_log$ python manage.py shell
+14 objects imported automatically (use -v 2 for details).
+
+Ctrl click to launch VS Code Native REPL (https://aka.ms/python-native-repl)
+Python 3.14.11 (main, Dec  8 2026, 20:54:55) [GCC 13.3.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+(InteractiveConsole)
+>>> from django.contrib.auth.models import User
+>>> User.objects.all()
+<QuerySet [<User: ll_admin>, <User: chessfun>, <User: climbfun>, <User: footballfun>]>
+>>> for user in User.objects.all():
+...     print(user.username, user.id)
+... 
+ll_admin 1
+chessfun 2
+climbfun 3
+footballfun 4
+>>> exit()
+now exiting InteractiveConsole...
+(.venv) shijie@DT2-UBUNTU24LTS:~/GitHub/python/python_crash_course_2nd_edition/learning_log$ python manage.py makemigrations learning_logs
+It is impossible to add a non-nullable field 'owner' to topic without specifying a default. This is because the database needs something to populate existing rows.
+Please select a fix:
+ 1) Provide a one-off default now (will be set on all existing rows with a null value for this column)
+ 2) Quit and manually define a default value in models.py.
+Select an option: 1
+Please enter the default value as valid Python.
+The datetime and django.utils.timezone modules are available, so it is possible to provide e.g. timezone.now as a value.
+Type 'exit' to exit this prompt
+>>> 1
+Migrations for 'learning_logs':
+  learning_logs/migrations/0004_topic_owner.py
+    + Add field owner to topic
+(.venv) shijie@DT2-UBUNTU24LTS:~/GitHub/python/python_crash_course_2nd_edition/learning_log$ python manage.py migrate
+Operations to perform:
+  Apply all migrations: admin, auth, contenttypes, learning_logs, sessions
+Running migrations:
+  Applying learning_logs.0004_topic_owner... OK
+(.venv) shijie@DT2-UBUNTU24LTS:~/GitHub/python/python_crash_course_2nd_edition/learning_log$
+
+
+
+(.venv) shijie@DT2-UBUNTU24LTS:~/GitHub/python/python_crash_course_2nd_edition/learning_log$ python manage.py shell
+14 objects imported automatically (use -v 2 for details).
+
+Ctrl click to launch VS Code Native REPL (https://aka.ms/python-native-repl)
+Python 3.14.11 (main, Dec  8 2026, 20:54:55) [GCC 13.3.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+(InteractiveConsole)
+>>> from learning_logs.models import Topic
+>>> for topic in Topic.objects.all():
+...     print(topic, topic.owner)
+... 
+Chess ll_admin
+Rock Climbing ll_admin
+Football ll_admin
+>>> exit()
+now exiting InteractiveConsole...
+(.venv) shijie@DT2-UBUNTU24LTS:~/GitHub/python/python_crash_course_2nd_edition/learning_log$
 
 
 
