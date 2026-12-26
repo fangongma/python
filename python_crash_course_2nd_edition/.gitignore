@@ -8,6 +8,7 @@ venv/
 .venv/
 env/
 ENV/
+ll_env/
 
 # Environment variables & secrets
 .env
