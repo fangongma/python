@@ -264,3 +264,16 @@ now exiting InteractiveConsole...
 
 
 
+(.venv) shijie@DT2-UBUNTU24LTS:~/GitHub/python/python_crash_course_2nd_edition/learning_log$ pip install django-bootstrap5
+Collecting django-bootstrap5
+  Downloading django_bootstrap5-26.4-py3-none-any.whl.metadata (4.0 kB)
+Requirement already satisfied: django>=5.2 in ./.venv/lib/python3.14/site-packages (from django-bootstrap5) (6.1.4)
+Requirement already satisfied: asgiref>=3.9.1 in ./.venv/lib/python3.14/site-packages (from django>=5.2->django-bootstrap5) (3.14.0)
+Requirement already satisfied: sqlparse>=0.5.0 in ./.venv/lib/python3.14/site-packages (from django>=5.2->django-bootstrap5) (0.6.1)
+Downloading django_bootstrap5-26.4-py3-none-any.whl (28 kB)
+Installing collected packages: django-bootstrap5
+Successfully installed django-bootstrap5-26.4
+(.venv) shijie@DT2-UBUNTU24LTS:~/GitHub/python/python_crash_course_2nd_edition/learning_log$
+
+
+
